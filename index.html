@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asiakaslomake | elfennir.com</title>
+  <meta name="description" content="Täytä tämä lomake, niin rakennamme verkkosivusi 48 tunnissa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #6C3CE1;
+      --primary-dark: #5A2DC5;
+      --primary-light: #8B5CF6;
+      --bg: #0A0A0F;
+      --surface: #12121A;
+      --surface-2: #1A1A26;
+      --border: #2A2A3A;
+      --text: #F0F0F5;
+      --text-muted: #9090A8;
+      --success: #22C55E;
+      --accent: #3B82F6;
+      --radius: 12px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span { color: var(--primary); }
+
+    .header-badge {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    /* Progress */
+    .progress-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 32px 24px 0;
+    }
+
+    .progress-steps {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .progress-step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color var(--transition);
+      white-space: nowrap;
+    }
+
+    .progress-step.active { color: var(--primary-light); }
+    .progress-step.completed { color: var(--success); }
+
+    .step-number {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .progress-step.active .step-number {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: white;
+    }
+
+    .progress-step.completed .step-number {
+      border-color: var(--success);
+      background: var(--success);
+      color: white;
+    }
+
+    .step-label { display: none; }
+
+    @media (min-width: 640px) {
+      .step-label { display: inline; }
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-2);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      border-radius: 4px;
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Form container */
+    .form-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    .step-panel {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .step-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      letter-spacing: -0.5px;
+    }
+
+    .step-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      font-size: 15px;
+    }
+
+    /* Form elements */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+    .form-group.full-width { grid-column: 1 / -1; }
+
+    label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    label .optional {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 12px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="color"],
+    select,
+    textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(108, 60, 225, 0.15);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%239090A8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    select option { background: var(--surface); color: var(--text); }
+
+    textarea { resize: vertical; min-height: 100px; }
+
+    /* Radio / Checkbox groups */
+    .option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .option-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .option-card:hover { border-color: var(--primary); background: var(--surface-2); }
+    .option-card.selected { border-color: var(--primary); background: rgba(108, 60, 225, 0.08); }
+
+    .option-card input[type="radio"],
+    .option-card input[type="checkbox"] { display: none; }
+
+    .option-indicator {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+
+    .option-card.checkbox-card .option-indicator { border-radius: 6px; }
+
+    .option-card.selected .option-indicator {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    .option-indicator::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: white;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .option-card.checkbox-card .option-indicator::after {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+
+    .option-card.selected .option-indicator::after { opacity: 1; }
+
+    .option-text { font-size: 14px; font-weight: 500; }
+    .option-desc { font-size: 12px; color: var(--text-muted); font-weight: 400; }
+
+    /* Color picker row */
+    .color-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    input[type="color"] {
+      width: 48px;
+      height: 48px;
+      padding: 4px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    /* File upload */
+    .file-upload {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      background: var(--surface);
+    }
+
+    .file-upload:hover { border-color: var(--primary); background: var(--surface-2); }
+
+    .file-upload-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .file-upload-text { font-size: 14px; color: var(--text-muted); }
+    .file-upload-text strong { color: var(--primary-light); }
+
+    .file-upload input[type="file"] { display: none; }
+
+    .file-names {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--success);
+    }
+
+    /* Opening hours */
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .hours-grid label {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .hours-grid input {
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+
+    /* Navigation */
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+      gap: 16px;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { background: var(--surface); border-color: var(--text-muted); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+      font-size: 17px;
+      padding: 16px 40px;
+    }
+
+    .btn-success:hover { background: #16A34A; transform: translateY(-1px); }
+
+    /* Summary */
+    .summary-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    .summary-section h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--primary-light);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-row:last-child { border-bottom: none; }
+
+    .summary-label { color: var(--text-muted); }
+    .summary-value { font-weight: 500; text-align: right; max-width: 60%; word-break: break-word; }
+
+    /* Success page */
+    .success-page {
+      display: none;
+      text-align: center;
+      padding: 60px 24px;
+      max-width: 600px;
+      margin: 0 auto;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .success-page.active { display: block; }
+
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--success);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 40px;
+    }
+
+    .success-page h2 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .success-page p {
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .success-page .highlight {
+      color: var(--primary-light);
+      font-weight: 600;
+    }
+
+    /* Validation */
+    .form-group.error input,
+    .form-group.error select,
+    .form-group.error textarea {
+      border-color: #EF4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    }
+
+    .error-msg {
+      font-size: 12px;
+      color: #EF4444;
+      display: none;
+    }
+
+    .form-group.error .error-msg { display: block; }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .step-title { font-size: 22px; }
+      .nav-buttons { flex-direction: column-reverse; }
+      .btn { width: 100%; justify-content: center; }
+      .option-card { min-width: 100%; }
+      .hours-grid { grid-template-columns: 80px 1fr; }
+    }
+
+    /* Separator */
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 28px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <a href="https://elfennir.com" class="logo">el<span>fennir</span>.com</a>
+    <span class="header-badge">Asiakaslomake</span>
+  </header>
+
+  <!-- Progress -->
+  <div class="progress-container" id="progressContainer">
+    <div class="progress-steps">
+      <div class="progress-step active" data-step="1">
+        <span class="step-number">1</span>
+        <span class="step-label">Perustiedot</span>
+      </div>
+      <div class="progress-step" data-step="2">
+        <span class="step-number">2</span>
+        <span class="step-label">Nykytilanne</span>
+      </div>
+      <div class="progress-step" data-step="3">
+        <span class="step-number">3</span>
+        <span class="step-label">Uudet sivut</span>
+      </div>
+      <div class="progress-step" data-step="4">
+        <span class="step-number">4</span>
+        <span class="step-label">Lisapalvelut</span>
+      </div>
+      <div class="progress-step" data-step="5">
+        <span class="step-number">5</span>
+        <span class="step-label">Vahvistus</span>
+      </div>
+    </div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill" style="width: 20%"></div>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <div class="form-container" id="formContainer">
+
+    <!-- STEP 1: Perustiedot -->
+    <div class="step-panel active" data-panel="1">
+      <h2 class="step-title">Perustiedot</h2>
+      <p class="step-subtitle">Kerro yrityksestasi perustiedot, niin pääsemme alkuun.</p>
+
+      <div class="form-grid form-grid-2">
+        <div class="form-group full-width">
+          <label for="businessName">Yrityksen nimi *</label>
+          <input type="text" id="businessName" placeholder="esim. Ravintola Sushi Palace" required />
+          <span class="error-msg">Tama kentta on pakollinen</span>
+        </div>
+
+        <div class="form-group">
+          <label for="industry">Toimiala *</label>
+          <select id="industry" required>
+            <option value="">Valitse toimiala...</option>
+            <option value="Ravintola">Ravintola</option>
+            <option value="Kahvila">Kahvila / Baari</option>
+            <option value="Kampaaamo">Kampaamo / Parturi</option>
+            <option value="Kuntosali">Kuntosali / Liikunta</option>
+            <option value="Autokorjaamo">Autokorjaamo</option>
+            <option value="Siivous">Siivouspalvelu</option>
+            <option value="Rakentaminen">Rakentaminen / Remontti</option>
+            <option value="Terveys">Terveys / Hyvinvointi</option>
+            <option value="Kauneus">Kauneudenhoito</option>
+            <option value="Kauppa">Kauppa / Verkkokauppa</option>
+            <option value="Konsultointi">Konsultointi</option>
+            <option value="Kiinteisto">Kiinteisto</option>
+            <option value="Kuljetus">Kuljetus / Logistiikka</option>
+            <option value="Muu">Muu</option>
+          </select>
+          <span class="error-msg">Valitse toimiala</span>
+        </div>
+
+        <div class="form-group">
+          <label for="contactPerson">Yhteyshenkilo *</label>
+          <input type="text" id="contactPerson" placeholder="Etunimi Sukunimi" required />
+          <span class="error-msg">Tama kentta on pakollinen</span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Sahkoposti *</label>
+          <input type="email" id="email" placeholder="nimi@yritys.fi" required />
+          <span class="error-msg">Syota kelvollinen sahkopostiosoite</span>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Puhelin *</label>
+          <input type="tel" id="phone" placeholder="+358 40 123 4567" required />
+          <span class="error-msg">Tama kentta on pakollinen</span>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Osoite</label>
+          <input type="text" id="address" placeholder="Katuosoite, Postinumero, Kaupunki" />
+        </div>
+
+        <div class="form-group">
+          <label for="businessId">Y-tunnus <span class="optional">(valinnainen)</span></label>
+          <input type="text" id="businessId" placeholder="1234567-8" />
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <div></div>
+        <button class="btn btn-primary" onclick="nextStep()">Seuraava &#8594;</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Nykyinen tilanne -->
+    <div class="step-panel" data-panel="2">
+      <h2 class="step-title">Nykyinen tilanne</h2>
+      <p class="step-subtitle">Kerro meille nykyisesta verkkonakyyvyydestasi.</p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="currentWebsite">Nykyiset verkkosivut <span class="optional">(URL, jos on)</span></label>
+          <input type="url" id="currentWebsite" placeholder="https://www.example.fi" />
+        </div>
+
+        <div class="form-group">
+          <label for="currentProblems">Mita ongelmia nykyisissa sivuissa on?</label>
+          <textarea id="currentProblems" placeholder="esim. Sivut ovat vanhat, eivat toimi mobiililla, ei loidy Googlesta..."></textarea>
+        </div>
+
+        <hr class="section-divider" />
+
+        <div class="form-group">
+          <label>Onko teilla logo?</label>
+          <div class="option-row">
+            <div class="option-card" onclick="selectRadio(this, 'hasLogo', 'kylla')">
+              <input type="radio" name="hasLogo" value="kylla" />
+              <span class="option-indicator"></span>
+              <span class="option-text">Kylla, minulla on logo</span>
+            </div>
+            <div class="option-card" onclick="selectRadio(this, 'hasLogo', 'ei')">
+              <input type="radio" name="hasLogo" value="ei" />
+              <span class="option-indicator"></span>
+              <span class="option-text">Ei ole logoa</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" id="logoUploadGroup" style="display:none;">
+          <label>Lataa logo</label>
+          <div class="file-upload" onclick="this.querySelector('input').click()">
+            <span class="file-upload-icon">&#128194;</span>
+            <p class="file-upload-text">Klikkaa tai raahaa tiedosto tahan<br /><strong>PNG, SVG, JPG</strong> (max 10MB)</p>
+            <input type="file" id="logoFile" accept=".png,.svg,.jpg,.jpeg,.webp" onchange="showFileName(this, 'logoFileName')" />
+            <p class="file-names" id="logoFileName"></p>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <div class="form-group">
+          <label>Brandivarit</label>
+          <div class="option-row">
+            <div class="option-card" onclick="selectRadio(this, 'hasColors', 'kylla')">
+              <input type="radio" name="hasColors" value="kylla" />
+              <span class="option-indicator"></span>
+              <span class="option-text">Kylla, minulla on varit</span>
+            </div>
+            <div class="option-card" onclick="selectRadio(this, 'hasColors', 'ei')">
+              <input type="radio" name="hasColors" value="ei" />
+              <span class="option-indicator"></span>
+              <span class="option-text">Ei ole / valitse minulle</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" id="colorPickerGroup" style="display:none;">
+          <label>Valitse brandivarit</label>
+          <div class="color-picker-row">
+            <div>
+              <label style="font-size:12px; color:var(--text-muted)">Paavarvi</label>
+              <input type="color" id="brandColor1" value="#6C3CE1" />
+            </div>
+            <div>
+              <label style="font-size:12px; color:var(--text-muted)">Toissijainen</label>
+              <input type="color" id="brandColor2" value="#1A1A26" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="prevStep()">&#8592; Takaisin</button>
+        <button class="btn btn-primary" onclick="nextStep()">Seuraava &#8594;</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Uudet sivut -->
+    <div class="step-panel" data-panel="3">
+      <h2 class="step-title">Uudet sivut</h2>
+      <p class="step-subtitle">Kerro, mita uusien verkkosivujen pitaa sisaltaa.</p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="services">Mita palveluja tarjoatte? *</label>
+          <textarea id="services" placeholder="Listaa kaikki palvelut tai tuotteet, jotka haluat nakyvan sivuilla..." required></textarea>
+          <span class="error-msg">Kerro palveluistasi</span>
+        </div>
+
+        <div class="form-group">
+          <label>Aukioloajat</label>
+          <div class="hours-grid">
+            <label>Ma</label><input type="text" id="hoursMa" placeholder="esim. 10:00 - 20:00" />
+            <label>Ti</label><input type="text" id="hoursTi" placeholder="esim. 10:00 - 20:00" />
+            <label>Ke</label><input type="text" id="hoursKe" placeholder="esim. 10:00 - 20:00" />
+            <label>To</label><input type="text" id="hoursTo" placeholder="esim. 10:00 - 20:00" />
+            <label>Pe</label><input type="text" id="hoursPe" placeholder="esim. 10:00 - 22:00" />
+            <label>La</label><input type="text" id="hoursLa" placeholder="esim. 11:00 - 22:00" />
+            <label>Su</label><input type="text" id="hoursSu" placeholder="esim. Suljettu" />
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <div class="form-group">
+          <label>Hinnat</label>
+          <div class="option-row">
+            <div class="option-card" onclick="selectRadio(this, 'showPrices', 'kylla')">
+              <input type="radio" name="showPrices" value="kylla" />
+              <span class="option-indicator"></span>
+              <span class="option-text">Kylla, julkaistaan hinnat</span>
+            </div>
+            <div class="option-card" onclick="selectRadio(this, 'showPrices', 'ei')">
+              <input type="radio" name="showPrices" value="ei" />
+              <span class="option-indicator"></span>
+              <span class="option-text">Ei julkaista hintoja</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" id="pricesGroup" style="display:none;">
+          <label for="prices">Hinnasto</label>
+          <textarea id="prices" placeholder="Listaa palvelut ja hinnat, esim:&#10;Miesten leikkaus - 25&#8364;&#10;Naisten leikkaus - 45&#8364;"></textarea>
+        </div>
+
+        <hr class="section-divider" />
+
+        <div class="form-group">
+          <label>Valokuvat</label>
+          <div class="option-row">
+            <div class="option-card" onclick="selectRadio(this, 'hasPhotos', 'kylla')">
+              <input type="radio" name="hasPhotos" value="kylla" />
+              <span class="option-indicator"></span>
+              <span class="option-text">Minulla on kuvat</span>
+            </div>
+            <div class="option-card" onclick="selectRadio(this, 'hasPhotos', 'tarvitsen')">
+              <input type="radio" name="hasPhotos" value="tarvitsen" />
+              <span class="option-indicator"></span>
+              <span class="option-text">Tarvitsen kuvat</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" id="photosUploadGroup" style="display:none;">
+          <label>Lataa valokuvat</label>
+          <div class="file-upload" onclick="this.querySelector('input').click()">
+            <span class="file-upload-icon">&#128247;</span>
+            <p class="file-upload-text">Klikkaa tai raahaa tiedostot tahan<br /><strong>JPG, PNG, WebP</strong> (max 20MB per kuva)</p>
+            <input type="file" id="photoFiles" accept=".png,.jpg,.jpeg,.webp" multiple onchange="showFileName(this, 'photoFileNames')" />
+            <p class="file-names" id="photoFileNames"></p>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <div class="form-group">
+          <label for="specialRequests">Erityistoiveet <span class="optional">(valinnainen)</span></label>
+          <textarea id="specialRequests" placeholder="Kerro meille muista toiveista, esim. tietty tyyli, inspiraatiosivut, erityisominaisuudet..."></textarea>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="prevStep()">&#8592; Takaisin</button>
+        <button class="btn btn-primary" onclick="nextStep()">Seuraava &#8594;</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Lisapalvelut -->
+    <div class="step-panel" data-panel="4">
+      <h2 class="step-title">Lisapalvelut</h2>
+      <p class="step-subtitle">Valitse lisapalvelut, joista olet kiinnostunut.</p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Kiinnostavat lisapalvelut</label>
+          <div class="option-row" style="flex-direction: column;">
+            <div class="option-card checkbox-card" onclick="toggleCheckbox(this)">
+              <input type="checkbox" name="addons" value="AI Chatbot (500€)" />
+              <span class="option-indicator"></span>
+              <div>
+                <span class="option-text">AI Chatbot</span><br />
+                <span class="option-desc">Automaattinen asiakaspalvelu 24/7 - 500&#8364;</span>
+              </div>
+            </div>
+            <div class="option-card checkbox-card" onclick="toggleCheckbox(this)">
+              <input type="checkbox" name="addons" value="n8n Automaatio (300€ + 80€/kk)" />
+              <span class="option-indicator"></span>
+              <div>
+                <span class="option-text">n8n Automaatio</span><br />
+                <span class="option-desc">Automaattiset tyonkulut ja ilmoitukset - 300&#8364; + 80&#8364;/kk</span>
+              </div>
+            </div>
+            <div class="option-card checkbox-card" onclick="toggleCheckbox(this)">
+              <input type="checkbox" name="addons" value="SEO-optimointi (300€/kk)" />
+              <span class="option-indicator"></span>
+              <div>
+                <span class="option-text">SEO-optimointi</span><br />
+                <span class="option-desc">Google-nakyvyys ja hakukoneoptimointi - 300&#8364;/kk</span>
+              </div>
+            </div>
+            <div class="option-card checkbox-card" onclick="toggleCheckbox(this)">
+              <input type="checkbox" name="addons" value="Google My Business" />
+              <span class="option-indicator"></span>
+              <div>
+                <span class="option-text">Google My Business</span><br />
+                <span class="option-desc">Yritysprofiili Google-haussa ja kartalla</span>
+              </div>
+            </div>
+            <div class="option-card checkbox-card" onclick="toggleCheckbox(this)">
+              <input type="checkbox" name="addons" value="Ajanvarausjarjestelma" />
+              <span class="option-indicator"></span>
+              <div>
+                <span class="option-text">Ajanvarausjarjestelma</span><br />
+                <span class="option-desc">Online-ajanvaraus suoraan sivuilta</span>
+              </div>
+            </div>
+            <div class="option-card checkbox-card" onclick="toggleCheckbox(this)">
+              <input type="checkbox" name="addons" value="Verkkokauppa" />
+              <span class="option-indicator"></span>
+              <div>
+                <span class="option-text">Verkkokauppa</span><br />
+                <span class="option-desc">Tuotteiden myynti verkossa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <div class="form-group">
+          <label for="budget">Budjetti *</label>
+          <select id="budget" required>
+            <option value="">Valitse budjetti...</option>
+            <option value="Perus (399€)">Perus - 399&#8364;</option>
+            <option value="Edistynyt (799€)">Edistynyt - 799&#8364;</option>
+            <option value="Premium (1199€)">Premium - 1199&#8364;</option>
+            <option value="Muu">Muu / Keskustellaan</option>
+          </select>
+          <span class="error-msg">Valitse budjetti</span>
+        </div>
+
+        <div class="form-group">
+          <label>Aikataulu</label>
+          <div class="option-row">
+            <div class="option-card" onclick="selectRadio(this, 'timeline', '48h')">
+              <input type="radio" name="timeline" value="48h" />
+              <span class="option-indicator"></span>
+              <div>
+                <span class="option-text">48 tuntia</span><br />
+                <span class="option-desc">Pikatoimitus</span>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectRadio(this, 'timeline', '1 viikko')">
+              <input type="radio" name="timeline" value="1 viikko" />
+              <span class="option-indicator"></span>
+              <div>
+                <span class="option-text">1 viikko</span><br />
+                <span class="option-desc">Normaali</span>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectRadio(this, 'timeline', 'Ei kiirettä')">
+              <input type="radio" name="timeline" value="Ei kiirettä" />
+              <span class="option-indicator"></span>
+              <div>
+                <span class="option-text">Ei kiiretta</span><br />
+                <span class="option-desc">Sovitaan yhdessa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="prevStep()">&#8592; Takaisin</button>
+        <button class="btn btn-primary" onclick="goToSummary()">Tarkista tiedot &#8594;</button>
+      </div>
+    </div>
+
+    <!-- STEP 5: Vahvistus -->
+    <div class="step-panel" data-panel="5">
+      <h2 class="step-title">Vahvistus</h2>
+      <p class="step-subtitle">Tarkista tietosi ennen lahettamista.</p>
+
+      <div id="summaryContent"></div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="prevStep()">&#8592; Muokkaa</button>
+        <button class="btn btn-success" onclick="submitForm()">Laheta &#10003;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success page -->
+  <div class="success-page" id="successPage">
+    <div class="success-icon">&#10003;</div>
+    <h2>Kiitos!</h2>
+    <p>Lomakkeesi on lahetetty onnistuneesti.</p>
+    <p class="highlight">Olemme yhteydesssa 24 tunnin sisalla.</p>
+    <br />
+    <p style="color: var(--text-muted); font-size: 14px;">
+      Saat vahvistuksen sahkopostiisi.<br />
+      Jos sinulla on kysyttavaa, ota yhteytta:<br />
+      <a href="mailto:yassin@elfennir.com" style="color: var(--primary-light);">yassin@elfennir.com</a>
+    </p>
+    <br />
+    <a href="https://elfennir.com" class="btn btn-primary" style="text-decoration:none;">
+      Palaa etusivulle &#8594;
+    </a>
+  </div>
+
+  <script>
+    /* ═══════════════════════════════════════════════════
+       ELFENNIR.COM — CLIENT ONBOARDING FORM
+       Multi-step form with validation, localStorage, mailto
+    ═══════════════════════════════════════════════════ */
+
+    const TOTAL_STEPS = 5;
+    let currentStep = 1;
+
+    // ── Navigation ──────────────────────────────────────
+
+    function nextStep() {
+      if (!validateStep(currentStep)) return;
+      if (currentStep < TOTAL_STEPS) {
+        setStep(currentStep + 1);
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        setStep(currentStep - 1);
+      }
+    }
+
+    function goToSummary() {
+      if (!validateStep(currentStep)) return;
+      buildSummary();
+      setStep(5);
+    }
+
+    function setStep(step) {
+      currentStep = step;
+
+      document.querySelectorAll('.step-panel').forEach(function(panel) {
+        panel.classList.remove('active');
+      });
+      var target = document.querySelector('[data-panel="' + step + '"]');
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.progress-step').forEach(function(el) {
+        var s = parseInt(el.dataset.step);
+        el.classList.remove('active', 'completed');
+        if (s === step) el.classList.add('active');
+        else if (s < step) el.classList.add('completed');
+      });
+
+      var fill = document.getElementById('progressFill');
+      fill.style.width = (step / TOTAL_STEPS * 100) + '%';
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ── Validation ──────────────────────────────────────
+
+    function validateStep(step) {
+      var valid = true;
+      var panel = document.querySelector('[data-panel="' + step + '"]');
+      if (!panel) return true;
+
+      panel.querySelectorAll('[required]').forEach(function(field) {
+        var group = field.closest('.form-group');
+        if (!field.value.trim()) {
+          if (group) group.classList.add('error');
+          valid = false;
+        } else {
+          if (group) group.classList.remove('error');
+        }
+      });
+
+      var emailField = panel.querySelector('#email');
+      if (emailField && emailField.value) {
+        var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        var group = emailField.closest('.form-group');
+        if (!emailRegex.test(emailField.value)) {
+          if (group) group.classList.add('error');
+          valid = false;
+        }
+      }
+
+      return valid;
+    }
+
+    // ── Radio / Checkbox selection ──────────────────────
+
+    function selectRadio(card, name, value) {
+      var parent = card.parentElement;
+      parent.querySelectorAll('.option-card').forEach(function(c) {
+        c.classList.remove('selected');
+      });
+      card.classList.add('selected');
+      card.querySelector('input').checked = true;
+
+      // Conditional sections
+      if (name === 'hasLogo') {
+        var el = document.getElementById('logoUploadGroup');
+        if (el) el.style.display = value === 'kylla' ? 'flex' : 'none';
+      }
+      if (name === 'hasColors') {
+        var el = document.getElementById('colorPickerGroup');
+        if (el) el.style.display = value === 'kylla' ? 'flex' : 'none';
+      }
+      if (name === 'showPrices') {
+        var el = document.getElementById('pricesGroup');
+        if (el) el.style.display = value === 'kylla' ? 'flex' : 'none';
+      }
+      if (name === 'hasPhotos') {
+        var el = document.getElementById('photosUploadGroup');
+        if (el) el.style.display = value === 'kylla' ? 'flex' : 'none';
+      }
+    }
+
+    function toggleCheckbox(card) {
+      card.classList.toggle('selected');
+      var cb = card.querySelector('input[type="checkbox"]');
+      cb.checked = !cb.checked;
+    }
+
+    // ── File upload display ─────────────────────────────
+
+    function showFileName(input, targetId) {
+      var target = document.getElementById(targetId);
+      if (!target) return;
+      if (input.files.length === 0) {
+        target.textContent = '';
+        return;
+      }
+      var names = [];
+      for (var i = 0; i < input.files.length; i++) {
+        names.push(input.files[i].name);
+      }
+      target.textContent = names.join(', ');
+    }
+
+    // ── Collect all form data ───────────────────────────
+
+    function collectData() {
+      var checkedAddons = [];
+      document.querySelectorAll('input[name="addons"]:checked').forEach(function(cb) {
+        checkedAddons.push(cb.value);
+      });
+
+      var radioVal = function(name) {
+        var el = document.querySelector('input[name="' + name + '"]:checked');
+        return el ? el.value : '-';
+      };
+
+      var val = function(id) {
+        var el = document.getElementById(id);
+        return el ? el.value.trim() : '';
+      };
+
+      var hours = '';
+      var days = ['Ma', 'Ti', 'Ke', 'To', 'Pe', 'La', 'Su'];
+      var ids = ['hoursMa', 'hoursTi', 'hoursKe', 'hoursTo', 'hoursPe', 'hoursLa', 'hoursSu'];
+      for (var i = 0; i < days.length; i++) {
+        var v = val(ids[i]);
+        if (v) hours += days[i] + ': ' + v + '\n';
+      }
+
+      return {
+        businessName: val('businessName'),
+        industry: val('industry'),
+        contactPerson: val('contactPerson'),
+        email: val('email'),
+        phone: val('phone'),
+        address: val('address'),
+        businessId: val('businessId'),
+        currentWebsite: val('currentWebsite'),
+        currentProblems: val('currentProblems'),
+        hasLogo: radioVal('hasLogo'),
+        hasColors: radioVal('hasColors'),
+        brandColor1: val('brandColor1'),
+        brandColor2: val('brandColor2'),
+        services: val('services'),
+        hours: hours,
+        showPrices: radioVal('showPrices'),
+        prices: val('prices'),
+        hasPhotos: radioVal('hasPhotos'),
+        specialRequests: val('specialRequests'),
+        addons: checkedAddons,
+        budget: val('budget'),
+        timeline: radioVal('timeline')
+      };
+    }
+
+    // ── Build summary ───────────────────────────────────
+
+    function buildSummary() {
+      var data = collectData();
+      var container = document.getElementById('summaryContent');
+
+      function row(label, value) {
+        if (!value || value === '-' || value === '#6C3CE1') return '';
+        return '<div class="summary-row"><span class="summary-label">' + label + '</span><span class="summary-value">' + escapeHtml(value) + '</span></div>';
+      }
+
+      function escapeHtml(str) {
+        var div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      var colorsStr = '';
+      if (data.hasColors === 'kylla') {
+        colorsStr = data.brandColor1 + ', ' + data.brandColor2;
+      }
+
+      var html = '';
+
+      html += '<div class="summary-section"><h3>1. Perustiedot</h3>';
+      html += row('Yritys', data.businessName);
+      html += row('Toimiala', data.industry);
+      html += row('Yhteyshenkilo', data.contactPerson);
+      html += row('Sahkoposti', data.email);
+      html += row('Puhelin', data.phone);
+      html += row('Osoite', data.address);
+      html += row('Y-tunnus', data.businessId);
+      html += '</div>';
+
+      html += '<div class="summary-section"><h3>2. Nykytilanne</h3>';
+      html += row('Nykyiset sivut', data.currentWebsite);
+      html += row('Ongelmat', data.currentProblems);
+      html += row('Logo', data.hasLogo === 'kylla' ? 'Kylla' : 'Ei ole');
+      html += row('Brandivarit', data.hasColors === 'kylla' ? colorsStr : 'Ei ole');
+      html += '</div>';
+
+      html += '<div class="summary-section"><h3>3. Uudet sivut</h3>';
+      html += row('Palvelut', data.services);
+      html += row('Aukioloajat', data.hours);
+      html += row('Hinnat', data.showPrices === 'kylla' ? data.prices : 'Ei julkaista');
+      html += row('Valokuvat', data.hasPhotos === 'kylla' ? 'Asiakas toimittaa' : (data.hasPhotos === 'tarvitsen' ? 'Tarvitsee kuvat' : '-'));
+      html += row('Erityistoiveet', data.specialRequests);
+      html += '</div>';
+
+      html += '<div class="summary-section"><h3>4. Lisapalvelut</h3>';
+      html += row('Lisapalvelut', data.addons.length > 0 ? data.addons.join(', ') : 'Ei valittu');
+      html += row('Budjetti', data.budget);
+      html += row('Aikataulu', data.timeline);
+      html += '</div>';
+
+      container.innerHTML = html;
+    }
+
+    // ── Submit ──────────────────────────────────────────
+
+    function submitForm() {
+      var data = collectData();
+
+      // Save to localStorage
+      var saved = JSON.parse(localStorage.getItem('elfennir_submissions') || '[]');
+      data.submittedAt = new Date().toISOString();
+      saved.push(data);
+      localStorage.setItem('elfennir_submissions', JSON.stringify(saved));
+
+      // Build mailto
+      var subject = 'Uusi asiakas: ' + data.businessName + ' (' + data.industry + ')';
+      var body = buildEmailBody(data);
+
+      var mailtoUrl = 'mailto:yassin@elfennir.com'
+        + '?subject=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(body);
+
+      window.location.href = mailtoUrl;
+
+      // Show success
+      setTimeout(function() {
+        document.getElementById('formContainer').style.display = 'none';
+        document.getElementById('progressContainer').style.display = 'none';
+        var successPage = document.getElementById('successPage');
+        successPage.classList.add('active');
+      }, 500);
+    }
+
+    function buildEmailBody(data) {
+      var line = '─────────────────────────────\n';
+      var body = '';
+
+      body += 'UUSI ASIAKASTILAUS - ELFENNIR.COM\n';
+      body += line;
+      body += '\n';
+
+      body += '1. PERUSTIEDOT\n';
+      body += 'Yritys: ' + data.businessName + '\n';
+      body += 'Toimiala: ' + data.industry + '\n';
+      body += 'Yhteyshenkilo: ' + data.contactPerson + '\n';
+      body += 'Sahkoposti: ' + data.email + '\n';
+      body += 'Puhelin: ' + data.phone + '\n';
+      if (data.address) body += 'Osoite: ' + data.address + '\n';
+      if (data.businessId) body += 'Y-tunnus: ' + data.businessId + '\n';
+      body += '\n';
+
+      body += '2. NYKYTILANNE\n';
+      if (data.currentWebsite) body += 'Nykyiset sivut: ' + data.currentWebsite + '\n';
+      if (data.currentProblems) body += 'Ongelmat: ' + data.currentProblems + '\n';
+      body += 'Logo: ' + (data.hasLogo === 'kylla' ? 'Kylla' : 'Ei ole') + '\n';
+      body += 'Brandivarit: ' + (data.hasColors === 'kylla' ? data.brandColor1 + ', ' + data.brandColor2 : 'Ei ole') + '\n';
+      body += '\n';
+
+      body += '3. UUDET SIVUT\n';
+      body += 'Palvelut: ' + data.services + '\n';
+      if (data.hours) body += 'Aukioloajat:\n' + data.hours + '\n';
+      body += 'Hinnat: ' + (data.showPrices === 'kylla' ? data.prices : 'Ei julkaista') + '\n';
+      body += 'Valokuvat: ' + (data.hasPhotos === 'kylla' ? 'Asiakas toimittaa' : 'Tarvitsee kuvat') + '\n';
+      if (data.specialRequests) body += 'Erityistoiveet: ' + data.specialRequests + '\n';
+      body += '\n';
+
+      body += '4. LISAPALVELUT\n';
+      body += 'Valitut: ' + (data.addons.length > 0 ? data.addons.join(', ') : 'Ei valittu') + '\n';
+      body += 'Budjetti: ' + data.budget + '\n';
+      body += 'Aikataulu: ' + data.timeline + '\n';
+      body += '\n';
+
+      body += line;
+      body += 'Lahetetty: ' + new Date().toLocaleString('fi-FI') + '\n';
+      body += 'elfennir.com - AI-Powered Web Solutions\n';
+
+      return body;
+    }
+
+    // ── Auto-remove error on input ──────────────────────
+
+    document.addEventListener('input', function(e) {
+      var group = e.target.closest('.form-group');
+      if (group && group.classList.contains('error')) {
+        if (e.target.value.trim()) {
+          group.classList.remove('error');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
